@@ -1,0 +1,39 @@
+# fixell | 7f 437L | shell:3,python:4 | 2026-04-19
+# stats: 19 func | 0 cls | 7 mod | CC̄=3.2 | critical:0 | cycles:0
+# alerts[2]: fan-out FixellClient.interactive=12; fan-out FixellServer.handle_client=10
+# hotspots[5]: FixellClient.interactive fan=12; FixellServer.handle_client fan=10; FixellServer.run fan=9; main fan=7; extract_commands fan=6
+# evolution: CC̄ 3.2→3.2 (flat 0.0)
+# Keys: M=modules, D=details, i=imports, e=exports, c=classes, f=functions, m=methods
+M[7]:
+  fixell/__init__.py,4
+  fixell/client.py,113
+  fixell/server.py,138
+  fixell/utils.py,55
+  fixer.sh,34
+  fixer-curl.sh,43
+  fixer-server.sh,50
+D:
+  fixell/client.py:
+    e: FixellClient,parse_address,main
+    FixellClient: __init__(2),connect(0),send(1),receive(0),interactive(0)  # Klient Fixell...
+    parse_address(address)
+    main()
+  fixell/server.py:
+    e: FixellServer,ask_ollama,main
+    FixellServer: __init__(2),handle_client(2),server_input(0),run(0)  # Serwer naprawczy Fixell...
+    ask_ollama(context;model)
+    main()
+  fixell/utils.py:
+    e: extract_commands,is_dangerous_command,sanitize_output,format_command_result
+    extract_commands(response)
+    is_dangerous_command(cmd)
+    sanitize_output(output;max_length)
+    format_command_result(cmd;output;exit_code)
+  fixer.sh:
+  fixer-server.sh:
+    e: handle_client
+    handle_client()
+  fixer-curl.sh:
+    e: chat
+    chat()
+  fixell/__init__.py:

@@ -4,7 +4,6 @@ Użycie: ./fixer-server.py [port] [model]
 """
 import socket
 import json
-import urllib.request
 import sys
 import threading
 import os
@@ -363,11 +362,13 @@ def select_model_interactive(available_models):
         print("❌ Nieprawidłowy wybór, spróbuj ponownie")
 
 # Utwórz katalog logów
-os.makedirs(LOG_DIR, exist_ok=True)
+
+if __name__ == "__main__":
+    os.makedirs(LOG_DIR, exist_ok=True)
 
 # Konfiguracja logowania
 log_file = os.path.join(LOG_DIR, f"fixell_{datetime.now().strftime('%Y%m%d_%H%M%S')}.log")
-logging.basicConfig(
+    logging.basicConfig(
     level=getattr(logging, LOG_LEVEL.upper(), logging.INFO),
     format='%(asctime)s [%(levelname)s] %(message)s',
     handlers=[
@@ -796,17 +797,17 @@ if not MODEL or AUTO_SELECT_MODEL:
         print(f"   Sprawdź czy Ollama działa: curl {OLLAMA_HOST}/api/tags")
         sys.exit(1)
 
-logger.info(f"=== FIXER SERVER ===\nPort: {PORT} | Model: {MODEL} | Ollama: {OLLAMA_HOST}")
-logger.info(f"Logi zapisywane do: {log_file}")
+    logger.info(f"=== FIXER SERVER ===\nPort: {PORT} | Model: {MODEL} | Ollama: {OLLAMA_HOST}")
+    logger.info(f"Logi zapisywane do: {log_file}")
 clients = []
 server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-server.bind(("0.0.0.0", PORT))
-server.listen(5)
-logger.info(f"Nasłuchiwanie na porcie {PORT}...")
+    server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    server.bind(("0.0.0.0", PORT))
+    server.listen(5)
+    logger.info(f"Nasłuchiwanie na porcie {PORT}...")
 
-threading.Thread(target=run_http_server, daemon=True).start()
-threading.Thread(target=server_input, args=(clients,), daemon=True).start()
+    threading.Thread(target=run_http_server, daemon=True).start()
+    threading.Thread(target=server_input, args=(clients,), daemon=True).start()
 
 while True:
     conn, addr = server.accept()

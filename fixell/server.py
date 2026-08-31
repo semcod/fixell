@@ -2,7 +2,6 @@
 """Serwer naprawczy Fixell z integracją Ollama"""
 import socket
 import json
-import urllib.request
 import sys
 import threading
 import os

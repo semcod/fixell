@@ -1,0 +1,25 @@
+# code2llm call graph | /home/tom/github/wronai/fixell
+# nodes: 4 | edges: 2 | modules: 2
+# CC̄=3.2
+
+HUBS[20]:
+  fixell.server.FixellServer.handle_client
+    CC=10  in:0  out:22  total:22
+  fixell.client.main
+    CC=2  in:0  out:7  total:7
+  fixell.server.ask_ollama
+    CC=2  in:1  out:6  total:7
+  fixell.client.parse_address
+    CC=2  in:1  out:2  total:3
+
+MODULES:
+  fixell.client  [2 funcs]
+    main  CC=2  out:7
+    parse_address  CC=2  out:2
+  fixell.server  [2 funcs]
+    handle_client  CC=10  out:22
+    ask_ollama  CC=2  out:6
+
+EDGES:
+  fixell.client.main → fixell.client.parse_address
+  fixell.server.FixellServer.handle_client → fixell.server.ask_ollama

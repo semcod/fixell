@@ -1,0 +1,28 @@
+flowchart TD
+
+    %% Entry points (blue)
+    classDef entry fill:#4dabf7,stroke:#1971c2,color:#fff
+
+    subgraph CLI
+        fixell__client__parse_address["parse_address"]
+        fixell__client__FixellClient__connect["connect"]
+        fixell__client__FixellClient__send["send"]
+        fixell__client__FixellClient__receive["receive"]
+        fixell__client__FixellClient__interactive["interactive"]
+        fixell__client__main["main"]
+    end
+
+    subgraph Core
+        fixer_server__handle_client["handle_client"]
+        fixer_curl__chat["chat"]
+        fixell__utils__extract_commands["extract_commands"]
+        fixell__utils__is_dangerous_command["is_dangerous_command"]
+        fixell__utils__sanitize_output["sanitize_output"]
+        fixell__utils__format_command_result["format_command_result"]
+        fixell__server__FixellServer__handle_client["handle_client"]
+        fixell__server__FixellServer__server_input["server_input"]
+        fixell__server__FixellServer__run["run"]
+        fixell__server__main["main"]
+    end
+
+    class fixer_server__handle_client,fixer_curl__chat,fixell__utils__extract_commands,fixell__utils__is_dangerous_command,fixell__utils__sanitize_output,fixell__utils__format_command_result,fixell__client__parse_address,fixell__client__FixellClient__connect,fixell__client__FixellClient__send,fixell__client__FixellClient__receive entry

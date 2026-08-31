@@ -1,9 +1,18 @@
 # Fixell - Zdalna naprawa systemu Linux z AI
 
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Ollama](https://img.shields.io/badge/Ollama-qwen2.5-green.svg)](https://ollama.com/)
 [![Linux](https://img.shields.io/badge/OS-Linux-orange.svg)](https://www.linux.org/)
+[![GitHub stars](https://img.shields.io/github/stars/wronai/fixell?style=social)](https://github.com/wronai/fixell/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/wronai/fixell?style=social)](https://github.com/wronai/fixell/network/members)
+[![GitHub issues](https://img.shields.io/github/issues/wronai/fixell)](https://github.com/wronai/fixell/issues)
+[![GitHub pull requests](https://img.shields.io/github/issues-pr/wronai/fixell)](https://github.com/wronai/fixell/pulls)
+[![Tests](https://img.shields.io/github/actions/workflow/status/wronai/fixell/test.yml?label=tests)](https://github.com/wronai/fixell/actions)
+[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+[![Type checking: mypy](https://img.shields.io/badge/type%20checking-mypy-blue.svg)](http://mypy-lang.org/)
+[![Platform](https://img.shields.io/badge/platform-linux-lightgrey)](https://github.com/wronai/fixell)
+[![Dependencies](https://img.shields.io/badge/dependencies-requests%20%7C%20ollama-blue)](https://github.com/wronai/fixell)
 
 Narzędzie do naprawy systemów Linux (Fedora, Ubuntu, Debian) w trybie awaryjnym poprzez komunikację z modelem AI (Ollama).
 

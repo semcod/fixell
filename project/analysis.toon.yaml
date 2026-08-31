@@ -1,0 +1,37 @@
+# code2llm | 7f 437L | python:4,shell:3 | 2026-04-19
+# CC̄=3.2 | critical:0/19 | dups:0 | cycles:0
+
+HEALTH[0]: ok
+
+REFACTOR[0]: none needed
+
+PIPELINES[12]:
+  [1] Src [extract_commands]: extract_commands
+      PURITY: 100% pure
+  [2] Src [is_dangerous_command]: is_dangerous_command
+      PURITY: 100% pure
+  [3] Src [sanitize_output]: sanitize_output
+      PURITY: 100% pure
+  [4] Src [connect]: connect
+      PURITY: 100% pure
+  [5] Src [send]: send
+      PURITY: 100% pure
+
+LAYERS:
+  fixell/                         CC̄=3.6    ←in:0  →out:0
+  │ server                     138L  1C    6m  CC=10     ←0
+  │ client                     113L  1C    7m  CC=11     ←0
+  │ utils                       55L  0C    4m  CC=5      ←0
+  │ __init__                     4L  0C    0m  CC=0.0    ←0
+  │
+  ./                              CC̄=0.0    ←in:0  →out:0
+  │ fixer-server.sh             50L  0C    1m  CC=0.0    ←0
+  │ fixer-curl.sh               43L  0C    1m  CC=0.0    ←0
+  │ fixer.sh                    34L  0C    0m  CC=0.0    ←0
+  │
+
+COUPLING: no cross-package imports detected
+
+EXTERNAL:
+  validation: run `vallm batch .` → validation.toon
+  duplication: run `redup scan .` → duplication.toon

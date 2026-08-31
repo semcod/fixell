@@ -5,27 +5,16 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "fixell"
 version = "0.1.0"
-description = "Zdalna naprawa systemu Linux z AI (Ollama)"
+description = "Fixell - Zdalna naprawa systemu Linux z AI (Ollama) w trybie awaryjnym, wspierająca Fedorę, Ubuntu i Debiana poprzez interaktywną diagnostykę i automatyczne generowanie komend naprawczych."
 readme = "README.md"
-license = {text = "MIT"}
+license = "Apache-2.0"
 authors = [
-    {name = "wronai"}
+    {name = "Tom Sapletta", email = "tom@sapletta.com"}
 ]
 keywords = ["linux", "repair", "ai", "ollama", "fedora", "remote", "diagnostic"]
 classifiers = [
     "Development Status :: 3 - Alpha",
-    "Environment :: Console",
-    "Intended Audience :: System Administrators",
-    "License :: OSI Approved :: MIT License",
-    "Operating System :: POSIX :: Linux",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Topic :: System :: Systems Administration",
-    "Topic :: Utilities",
+    "Intended Audience :: Developers",
 ]
 requires-python = ">=3.8"
 dependencies = []

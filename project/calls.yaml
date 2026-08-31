@@ -1,0 +1,67 @@
+project: /home/tom/github/wronai/fixell
+generated_from: code2llm call graph analysis
+stats:
+  total_nodes: 4
+  total_edges: 2
+  modules_count: 2
+nodes:
+  fixell.server.FixellServer.handle_client:
+    name: handle_client
+    module: fixell.server
+    line: 51
+    cyclomatic_complexity: 10
+    calls_out: 22
+    calls_in: 0
+  fixell.client.main:
+    name: main
+    module: fixell.client
+    line: 102
+    cyclomatic_complexity: 2
+    calls_out: 7
+    calls_in: 0
+  fixell.client.parse_address:
+    name: parse_address
+    module: fixell.client
+    line: 8
+    cyclomatic_complexity: 2
+    calls_out: 2
+    calls_in: 1
+  fixell.server.ask_ollama:
+    name: ask_ollama
+    module: fixell.server
+    line: 24
+    cyclomatic_complexity: 2
+    calls_out: 6
+    calls_in: 1
+edges:
+- caller: fixell.client.main
+  callee: fixell.client.parse_address
+  call_type: resolved
+- caller: fixell.server.FixellServer.handle_client
+  callee: fixell.server.ask_ollama
+  call_type: resolved
+modules:
+  fixell.client:
+  - fixell.client.main
+  - fixell.client.parse_address
+  fixell.server:
+  - fixell.server.FixellServer.handle_client
+  - fixell.server.ask_ollama
+entry_points:
+- fixell.client.FixellClient.__init__
+- fixell.client.FixellClient.connect
+- fixell.client.FixellClient.interactive
+- fixell.client.FixellClient.receive
+- fixell.client.FixellClient.send
+- fixell.client.main
+- fixell.server.FixellServer.__init__
+- fixell.server.FixellServer.handle_client
+- fixell.server.FixellServer.run
+- fixell.server.FixellServer.server_input
+- fixell.server.main
+- fixell.utils.extract_commands
+- fixell.utils.format_command_result
+- fixell.utils.is_dangerous_command
+- fixell.utils.sanitize_output
+- fixer-curl.chat
+- fixer-server.handle_client

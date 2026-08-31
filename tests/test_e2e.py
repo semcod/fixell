@@ -4,9 +4,7 @@ import socket
 import subprocess
 import sys
 import time
-import threading
 import json
-import urllib.request
 import os
 
 OLLAMA_HOST = os.environ.get("OLLAMA_HOST", "http://localhost:11434")

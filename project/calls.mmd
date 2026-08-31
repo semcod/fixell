@@ -1,0 +1,11 @@
+flowchart LR
+    subgraph fixell__client
+        fixell__client__main["main"]
+        fixell__client__parse_address["parse_address"]
+    end
+    subgraph fixell__server
+        fixell__server__FixellServer__handle_client["handle_client"]
+        fixell__server__ask_ollama["ask_ollama"]
+    end
+    fixell__client__main --> fixell__client__parse_address
+    fixell__server__FixellServer__handle_client --> fixell__server__ask_ollama

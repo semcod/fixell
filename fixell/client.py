@@ -2,7 +2,6 @@
 """Klient Fixell do połączenia z serwerem naprawczym"""
 import socket
 import sys
-import os
 
 DEFAULT_PORT = 8088
 

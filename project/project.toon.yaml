@@ -1,0 +1,25 @@
+# fixell | 19 func | 5f | 1587L | python | 2026-04-19
+
+HEALTH:
+  CC̄=3.2  critical=2 (limit:10)  dup=0  cycles=0
+
+ALERTS[2]:
+  !   high_fan_out     FixellClient.interactive = 12 (limit:10)
+  !   high_fan_out     FixellServer.handle_client = 10 (limit:10)
+
+MODULES[7] (top by size):
+  M[fixell/server.py] 138L C:1 F:6 CC↑10 D:0 (python)
+  M[fixell/client.py] 113L C:1 F:7 CC↑11 D:0 (python)
+  M[fixell/utils.py] 55L C:0 F:4 CC↑5 D:0 (python)
+  M[fixer-server.sh] 50L C:0 F:1 CC↑0 D:0 (shell)
+  M[fixer-curl.sh] 43L C:0 F:1 CC↑0 D:0 (shell)
+  M[fixer.sh] 34L C:0 F:0 CC↑0 D:0 (shell)
+  M[fixell/__init__.py] 4L C:0 F:0 CC↑0 D:0 (python)
+  LANGS: python:4/shell:3
+
+HOTSPOTS[2]:
+  ★ FixellClient.interactive fan=12  // Tryb interaktywny
+  ★ FixellServer.handle_client fan=10  // Obsługa połączenia klienta
+
+EVOLUTION:
+  2026-04-19 CC̄=3.2 crit=2 1587L // Automated analysis
