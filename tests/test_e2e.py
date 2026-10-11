@@ -115,8 +115,11 @@ def test_server_startup():
         log("FAIL", f"Błąd uruchamiania serwera: {e}")
         return False, server_proc
 
-def test_client_connection(server_proc):
+def test_client_connection(server_proc=None):
     """Test 5: Sprawdź połączenie klienta z serwerem"""
+    if server_proc is None:
+        import pytest
+        pytest.skip("Standalone E2E test; run via python tests/test_e2e.py")
     try:
         sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         sock.settimeout(10)
