@@ -5,6 +5,7 @@ import json
 import sys
 import threading
 import os
+import urllib.request
 
 DEFAULT_PORT = 8088
 DEFAULT_MODEL = "qwen2.5:14b"

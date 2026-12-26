@@ -6,6 +6,7 @@ import sys
 import time
 import json
 import os
+import urllib.request
 
 OLLAMA_HOST = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
 TEST_PORT = 18088
